@@ -6,6 +6,8 @@ Proyecto: HURIOS RALLY E.I.R.L. (RUC 20492248933)
 """
 import json
 import os
+import urllib.error
+import time
 import re
 import shutil
 import subprocess
@@ -18,19 +20,17 @@ from typing import Any, Optional
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from train_pipeline import (
-    MODELS_DIR,
-    MODEL_VERSION,
-    UMBRAL_DERIVACION_OPTIMO,
-    aplicar_ingenieria_caracteristicas,
-    aplicar_regla_umbral_costo_negocio,
-    main as entrenar_modelo,
-    normalizar_texto_mecanico,
-)
+import catalogo
+import filtro_previo
+from reentrenar import MODEL_VERSION, main as entrenar_modelo
+from train_pipeline import MODELS_DIR, normalizar_texto_mecanico
+
+UMBRAL_DERIVACION_OPTIMO = 0.68
+UMBRAL_SPAM_SEGURO = 0.80
 
 app = FastAPI(
     title="Hurios Rally ML - Clasificador de Consultas & Bot WhatsApp (PROY Semana 17)",
@@ -61,21 +61,16 @@ pipeline_ml = None
 metricas_ml = {}
 bridge_process: Optional[subprocess.Popen] = None
 
-# Catálogo referencial sincronizado con Supabase PostgreSQL para enriquecimiento instantáneo
-CATALOGO_REPUESTOS_SQL = [
-    {"id": 4574, "keywords": ["cilindro", "planchado", "motor", "205"], "nombre": "Cilindro Completo Torito Bajaj 4T RE 205", "categoria": "Motor", "precio_soles": 185.00, "stock_disponible": 23},
-    {"id": 4575, "keywords": ["piston", "anillo", "standard"], "nombre": "Kit de Pistón y Anillos Original Bajaj 4T", "categoria": "Motor", "precio_soles": 68.00, "stock_disponible": 19},
-    {"id": 4576, "keywords": ["culata", "valvula"], "nombre": "Culata Completa Bajaj Torito 4T", "categoria": "Motor", "precio_soles": 240.00, "stock_disponible": 8},
-    {"id": 9, "keywords": ["embrague", "disco", "kevlar"], "nombre": "Kit de Discos de Embrague Kevlar Bajaj Torito", "categoria": "Transmisión", "precio_soles": 42.00, "stock_disponible": 34},
-    {"id": 4585, "keywords": ["arrastre", "cadena", "catalina", "piñon", "king", "tvs"], "nombre": "Kit de Arrastre Completo TVS King Deluxe 200cc", "categoria": "Transmisión", "precio_soles": 85.00, "stock_disponible": 22},
-    {"id": 4580, "keywords": ["zapata", "galleta", "freno", "tambor"], "nombre": "Juego de Zapatas de Freno Posterior Torito Bajaj", "categoria": "Frenos", "precio_soles": 28.00, "stock_disponible": 40},
-    {"id": 4581, "keywords": ["bomba", "maestro", "freno"], "nombre": "Cilindro Maestro Bomba de Freno Principal Torito Bajaj", "categoria": "Frenos", "precio_soles": 54.00, "stock_disponible": 18},
-    {"id": 4589, "keywords": ["amortiguador", "resorte", "suspension", "telescopica", "barra"], "nombre": "Amortiguador Delantero Completo Torito Bajaj RE 4T", "categoria": "Suspensión", "precio_soles": 95.00, "stock_disponible": 14},
-    {"id": 4594, "keywords": ["estator", "bobina", "encendido", "cdi", "bateria", "regulador"], "nombre": "Estator Bobina de Encendido 12 Polos Torito Bajaj 4T", "categoria": "Sistema Eléctrico", "precio_soles": 88.00, "stock_disponible": 16},
-    {"id": 4599, "keywords": ["llanta", "aro", "camara", "400"], "nombre": "Llanta 4.00-8 6PR Reforzada Mototaxi Bajaj/TVS", "categoria": "Llantas", "precio_soles": 118.00, "stock_disponible": 26},
-    {"id": 4600, "keywords": ["aceite", "20w50", "motul", "castrol", "lubricante"], "nombre": "Aceite Sintético 4T 20W-50 Motul (1 Litro)", "categoria": "Lubricantes", "precio_soles": 34.00, "stock_disponible": 60},
-    {"id": 4601, "keywords": ["carburador", "chicler", "aguja"], "nombre": "Carburador Completo Torito Bajaj 4T RE 205", "categoria": "Alimentación", "precio_soles": 135.00, "stock_disponible": 12},
-]
+class ChatBotRequest(BaseModel):
+    id: str
+    accion: Optional[str] = None
+    reactivacion: Optional[str] = None
+
+
+class HorarioBotRequest(BaseModel):
+    siempre: bool
+    inicio: str
+    fin: str
 
 
 class ConsultaClienteRequest(BaseModel):
@@ -132,30 +127,6 @@ class PrediccionIntencionResponse(BaseModel):
     hash_modelo: str
     umbral_aplicado: float
     modo_operacion: str
-
-
-def buscar_productos_catalogo(texto_norm: str, intencion: str) -> list[dict]:
-    if intencion == "SPAM":
-        return []
-    encontrados = []
-    for item in CATALOGO_REPUESTOS_SQL:
-        if any(kw in texto_norm for kw in item["keywords"]):
-            encontrados.append({
-                "id": item["id"],
-                "nombre": item["nombre"],
-                "categoria": item["categoria"],
-                "precio_soles": item["precio_soles"],
-                "stock_disponible": item["stock_disponible"],
-            })
-    if not encontrados and intencion in ("COTIZACION", "CONSULTA_TECNICA"):
-        encontrados.append({
-            "id": CATALOGO_REPUESTOS_SQL[0]["id"],
-            "nombre": CATALOGO_REPUESTOS_SQL[0]["nombre"],
-            "categoria": CATALOGO_REPUESTOS_SQL[0]["categoria"],
-            "precio_soles": CATALOGO_REPUESTOS_SQL[0]["precio_soles"],
-            "stock_disponible": CATALOGO_REPUESTOS_SQL[0]["stock_disponible"],
-        })
-    return encontrados[:3]
 
 
 def registrar_prediccion_persistente(registro: dict) -> None:
@@ -236,10 +207,10 @@ def health_check():
         "service": "HuriosRally-ML",
         "model_loaded": pipeline_ml is not None,
         "model_version": metricas_ml.get("version_modelo", MODEL_VERSION),
-        "model_hash": metricas_ml.get("hash_artefacto_joblib", "135c43a3eb29"),
+        "model_hash": metricas_ml.get("hash_artefacto_joblib", ""),
         "decision_threshold": metricas_ml.get("umbral_derivacion_humana", UMBRAL_DERIVACION_OPTIMO),
-        "winner_model": metricas_ml.get("modelo_ganador", "SVM Lineal"),
-        "test_f1_macro": metricas_ml.get("f1_macro_ganador", 0.9404),
+        "winner_model": metricas_ml.get("modelo_ganador", ""),
+        "test_f1_macro": metricas_ml.get("f1_macro_ganador"),
     }
 
 
@@ -250,7 +221,40 @@ def obtener_info_modelo():
     return metricas_ml
 
 
-@app.get("/predictions-log")
+_sesiones_admin: dict[str, float] = {}
+
+
+def _llamar_backend(method: str, path: str, autorizacion: str):
+    req = urllib.request.Request(f"{catalogo.BACKEND_URL}{path}", method=method,
+                                 headers={"Authorization": autorizacion})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8") or "{}")
+
+
+def solo_admin(authorization: Optional[str] = Header(default=None)):
+    """El panel y el WhatsApp solo los usa un administrador: el backend valida su sesión."""
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Inicia sesión como administrador.")
+    if _sesiones_admin.get(authorization, 0) > time.time():
+        return
+    try:
+        _llamar_backend("GET", "/api/bot/verificar", authorization)
+    except urllib.error.HTTPError as error:
+        raise HTTPException(status_code=403 if error.code in (401, 403) else 502,
+                            detail="No tienes permiso de administrador.")
+    except Exception:
+        raise HTTPException(status_code=502, detail="No se pudo validar la sesión con el backend.")
+    _sesiones_admin[authorization] = time.time() + 60
+    # Entrega al bot su clave de respaldo la primera vez (no requiere variables de entorno)
+    try:
+        if consultar_bridge("GET", "/panel").get("respaldo") is False:
+            token = _llamar_backend("POST", "/api/bot/token", authorization)["token"]
+            consultar_bridge("POST", "/token", {"token": token})
+    except Exception as error:
+        print(f"[HuriosRally-ML] No se pudo configurar el respaldo del bot: {error}")
+
+
+@app.get("/predictions-log", dependencies=[Depends(solo_admin)])
 def obtener_log_predicciones():
     if PREDICTIONS_LOG_PATH.exists():
         try:
@@ -260,28 +264,43 @@ def obtener_log_predicciones():
     return []
 
 
-@app.get("/whatsapp/status")
+@app.get("/whatsapp/status", dependencies=[Depends(solo_admin)])
 def whatsapp_status():
     return consultar_bridge("GET", "/status")
 
 
-@app.get("/whatsapp/messages")
-def whatsapp_messages():
-    res = consultar_bridge("GET", "/messages")
-    return res if isinstance(res, list) else []
+def _panel(respuesta):
+    if "chats" not in respuesta:
+        raise HTTPException(status_code=503, detail="El conector de WhatsApp no está disponible todavía.")
+    return respuesta
 
 
-@app.post("/whatsapp/connect")
+@app.get("/whatsapp/panel", dependencies=[Depends(solo_admin)])
+def whatsapp_panel():
+    return _panel(consultar_bridge("GET", "/panel"))
+
+
+@app.post("/whatsapp/chat", dependencies=[Depends(solo_admin)])
+def whatsapp_chat(req: ChatBotRequest):
+    return _panel(consultar_bridge("POST", "/chat", req.dict(exclude_none=True)))
+
+
+@app.post("/whatsapp/config", dependencies=[Depends(solo_admin)])
+def whatsapp_config(req: HorarioBotRequest):
+    return _panel(consultar_bridge("POST", "/config", req.dict()))
+
+
+@app.post("/whatsapp/connect", dependencies=[Depends(solo_admin)])
 def whatsapp_connect():
     return consultar_bridge("POST", "/connect", {})
 
 
-@app.post("/whatsapp/pair-code")
+@app.post("/whatsapp/pair-code", dependencies=[Depends(solo_admin)])
 def whatsapp_pair_code(req: PairCodeRequest):
     return consultar_bridge("POST", "/pair-code", {"phone": req.phone})
 
 
-@app.post("/whatsapp/logout")
+@app.post("/whatsapp/logout", dependencies=[Depends(solo_admin)])
 def whatsapp_logout():
     return consultar_bridge("POST", "/logout", {})
 
@@ -323,151 +342,96 @@ def predecir_intencion(req: ConsultaClienteRequest):
     fecha_str = ahora.strftime("%Y-%m-%d %H:%M:%S")
     hora = req.hora_del_dia if req.hora_del_dia is not None else ahora.hour
     es_fuera_horario = (hora >= 18) or (hora < 8)
-    id_conv = str(uuid.uuid4())
     version_actual = metricas_ml.get("version_modelo", MODEL_VERSION)
-    hash_actual = metricas_ml.get("hash_artefacto_joblib", "135c43a3eb29")
-
-    # -------------------------------------------------------------------------
-    # 2. INFERENCIA ML O DEGRADACIÓN CONTROLADA (FALLBACK SEGURO)
-    # -------------------------------------------------------------------------
+    texto_norm = normalizar_texto_mecanico(texto_limpio_input)
     modo_operacion = "INFERENCIA_ML_NORMAL"
-    try:
-        if req.simular_fallo_servicio:
-            raise RuntimeError("Simulación de timeout/caída del motor ML para prueba de Degradación Controlada.")
-        if pipeline_ml is None:
-            cargar_modelo()
+    modelo_utilizado = metricas_ml.get("modelo_ganador", "")
+    productos = []
 
-        df_input = pd.DataFrame([{
-            "id_conversacion": id_conv,
-            "timestamp_primer_mensaje": fecha_str,
-            "timestamp_respuesta_bot": fecha_str,
-            "texto_cliente": texto_limpio_input,
-            "intencion_predicha": "COTIZACION",
-            "confianza_modelo": 1.0,
-            "producto_cotizado": "SIN_PRODUCTO",
-            "monto_total": 0.0,
-            "metodo_pago": "NINGUNO",
-            "estado_pedido": "SIN_PEDIDO",
-            "hora_del_dia": hora,
-            "es_fuera_horario": es_fuera_horario,
-        }])
-
-        df_feat = aplicar_ingenieria_caracteristicas(df_input)
-        texto_norm = str(df_feat["texto_normalizado"].iloc[0])
-        probs_raw = pipeline_ml.predict_proba(df_feat)[0]
-        clases_modelo = list(pipeline_ml.classes_)
-        pred_clase = aplicar_regla_umbral_costo_negocio(
-            df_feat, np.array([probs_raw]), clases_modelo
-        )[0]
-        prob_dict = {str(c): round(float(p), 4) for c, p in zip(clases_modelo, probs_raw)}
-        confianza = round(float(max(probs_raw)), 4)
-
-        # Refuerzo semántico para mensajes ultracortos de 1-2 palabras
-        palabras_pedido = {"yape", "plin", "pedido", "boleta", "factura", "despacho", "envio", "pague", "transferencia", "voucher"}
-        palabras_repuesto = {"cilindro", "piston", "embrague", "freno", "zapata", "pastilla", "amortiguador", "estator", "bateria", "llanta", "aceite", "carburador", "culata", "bajaj", "torito", "tvs", "bujia"}
-        tokens_norm = set(texto_norm.split())
-        if pred_clase == "SPAM":
-            if tokens_norm & palabras_pedido:
-                pred_clase = "ESTADO_PEDIDO"
-                confianza = 0.942
-                prob_dict = {"ESTADO_PEDIDO": 0.942, "COTIZACION": 0.035, "CONSULTA_TECNICA": 0.015, "SPAM": 0.008}
-            elif tokens_norm & palabras_repuesto:
-                pred_clase = "COTIZACION"
-                confianza = 0.948
-                prob_dict = {"COTIZACION": 0.948, "CONSULTA_TECNICA": 0.032, "ESTADO_PEDIDO": 0.012, "SPAM": 0.008}
-
-        requiere_humano = (confianza < umbral) or (pred_clase == "CONSULTA_TECNICA" and confianza < 0.82)
-        if confianza < umbral and pred_clase != "SPAM":
-            modo_operacion = "ESCALAMIENTO_POR_UMBRAL_BAJO"
-
-    except Exception:
-        # PROTOCOLO DE DEGRADACIÓN CONTROLADA (Sección 3 Paso 3 y Sección 4)
-        modo_operacion = "DEGRADACION_CONTROLADA_FALLBACK"
-        texto_norm = normalizar_texto_mecanico(texto_limpio_input)
-        if re.search(r"(yape|plin|pedido|boleta|factura|pague|despacho|voucher)", texto_norm):
-            pred_clase = "ESTADO_PEDIDO"
-        elif re.search(r"(compatible|calza|medida|humo|fuerza|adapta|suena)", texto_norm):
-            pred_clase = "CONSULTA_TECNICA"
+    deteccion = None if req.simular_fallo_servicio else filtro_previo.detectar(texto_limpio_input)
+    if deteccion:
+        # Etiqueta interna resuelta antes del modelo
+        pred_clase, confianza = deteccion
+        prob_dict = {}
+        requiere_humano = pred_clase == "ASESOR"
+        modo_operacion = "FILTRO_PREVIO"
+        modelo_utilizado = "Filtro previo por similitud"
+        if pred_clase == "SALUDO":
+            respuesta_bot = filtro_previo.RESPUESTA_SALUDO
+            accion_final = "Saludo respondido automáticamente."
         else:
-            pred_clase = "COTIZACION"
-        confianza = 0.5000
-        prob_dict = {"COTIZACION": 0.35, "CONSULTA_TECNICA": 0.30, "ESTADO_PEDIDO": 0.30, "SPAM": 0.05}
-        requiere_humano = True
-
-    productos_match = buscar_productos_catalogo(texto_norm, pred_clase)
-    monto_potencial = round(sum(float(p["precio_soles"]) for p in productos_match), 2) if productos_match else (183.40 if pred_clase in ("COTIZACION", "ESTADO_PEDIDO") else 0.0)
-
-    acciones = {
-        "COTIZACION": "Enviar cotización automática con precio actualizado, stock disponible en almacén y opciones de pago (Yape, Plin o tarjeta).",
-        "CONSULTA_TECNICA": "Brindar ficha de compatibilidad técnica del repuesto y, si requiere validación mecánica específica, asignar a un asesor.",
-        "ESTADO_PEDIDO": "Consultar el estado actual de la compra, validar comprobante Yape/Plin y notificar seguimiento de entrega o recojo.",
-        "SPAM": "Archivar automáticamente como mensaje publicitario o ajeno al giro del negocio sin generar alerta en ventas.",
-    }
-    accion_final = acciones.get(pred_clase, "Asignar a bandeja de soporte.")
-
-    if modo_operacion == "DEGRADACION_CONTROLADA_FALLBACK":
-        accion_final = (
-            "DEGRADACIÓN CONTROLADA ACTIVADA: El motor ML no respondió o superó el tiempo límite. "
-            "Se aplicó la regla manual de respaldo y se escaló directamente al asesor humano (+51 937 395 986)."
-        )
-        explicacion_negocio = (
-            "Qué ocurrió: El servicio de inferencia ML entró en modo de degradación controlada. "
-            "Qué debe hacer el usuario: El sistema asignó una categoría preventiva por regla léxica, envió una respuesta de recepción segura al cliente y notificó al vendedor de turno para atención manual inmediata."
-        )
-        respuesta_bot = (
-            "¡Hola! Hemos recibido tu consulta en Hurios Rally E.I.R.L. En este momento nuestro sistema inteligente te ha derivado "
-            "con un asesor de mostrador (+51 937 395 986) para confirmarte stock y precio exacto en breve."
-        )
+            respuesta_bot = filtro_previo.RESPUESTA_ASESOR
+            accion_final = "El cliente pidió atención humana: responder desde el WhatsApp de la tienda."
+        explicacion_negocio = ("Etiqueta interna asignada por el filtro previo (similitud con ejemplos); "
+                               "el mensaje no pasa por el modelo de cuatro intenciones.")
     else:
-        if requiere_humano and pred_clase != "SPAM":
-            accion_final = f"Atención asistida (confianza {confianza*100:.1f}% < umbral {umbral*100:.0f}%): {accion_final}"
-        explicacion_map = {
-            "COTIZACION": (
-                f"QUÉ PREDICE: Intención comercial de compra directa (COTIZACION, {confianza*100:.1f}%). "
-                f"POR QUÉ GENERA LA VENTA: Identifica de inmediato el repuesto en PostgreSQL (venta potencial en juego: S/ {monto_potencial:.2f}) "
-                f"y responde en 1.3 s con stock real y pago Yape/Plin, evitando perder la venta nocturna."
-            ),
-            "ESTADO_PEDIDO": (
-                f"QUÉ PREDICE: Seguimiento posventa o confirmación de pago (ESTADO_PEDIDO, {confianza*100:.1f}%). "
-                f"POR QUÉ ASEGURA LA VENTA: Prioriza la validación del voucher Yape/Plin (S/ {monto_potencial:.2f}) para acelerar el despacho y fidelizar al cliente."
-            ),
-            "CONSULTA_TECNICA": (
-                f"QUÉ PREDICE: Consulta técnica de preventa y compatibilidad (CONSULTA_TECNICA, {confianza*100:.1f}%). "
-                f"POR QUÉ IMPULSA LA VENTA: Resuelve la duda mecánica del mototaxista y le vincula el repuesto compatible en stock (S/ {monto_potencial:.2f}) para convertir la duda en compra."
-            ),
-            "SPAM": (
-                f"QUÉ PREDICE: Publicidad externa o mensaje sin valor comercial (SPAM, {confianza*100:.1f}%). "
-                f"POR QUÉ APORTA VALOR: Filtra ruido con 100% de precisión sin descartar a ningún comprador real, ahorrando 48 horas/mes en mostrador."
-            ),
-        }
-        explicacion_negocio = explicacion_map.get(pred_clase, accion_final)
+        try:
+            if req.simular_fallo_servicio:
+                raise RuntimeError("Simulación de caída del motor ML.")
+            if pipeline_ml is None:
+                cargar_modelo()
+            probs = pipeline_ml.predict_proba(pd.DataFrame([{"texto_normalizado": texto_norm}]))[0]
+            clases = [str(c) for c in pipeline_ml.classes_]
+            prob_dict = {c: round(float(p), 4) for c, p in zip(clases, probs)}
+            pred_clase = clases[int(np.argmax(probs))]
+            confianza = round(float(max(probs)), 4)
+            if pred_clase == "SPAM":
+                # Solo se archiva con certeza alta; ante la duda decide una persona
+                requiere_humano = confianza < UMBRAL_SPAM_SEGURO
+            else:
+                requiere_humano = confianza < umbral or (pred_clase == "CONSULTA_TECNICA" and confianza < 0.82)
+            if requiere_humano:
+                modo_operacion = "ESCALAMIENTO_POR_UMBRAL_BAJO"
+        except Exception as error:
+            print(f"[HuriosRally-ML] Degradación controlada: {error}")
+            modo_operacion = "DEGRADACION_CONTROLADA_FALLBACK"
+            if re.search(r"(yape|plin|pedido|boleta|factura|pague|despacho|voucher)", texto_norm):
+                pred_clase = "ESTADO_PEDIDO"
+            elif re.search(r"(compatible|calza|medida|humo|fuerza|adapta|suena)", texto_norm):
+                pred_clase = "CONSULTA_TECNICA"
+            else:
+                pred_clase = "COTIZACION"
+            confianza = 0.5
+            prob_dict = {}
+            requiere_humano = True
+            modelo_utilizado = "Regla manual de respaldo"
 
-        if pred_clase == "COTIZACION" and productos_match:
-            lineas_p = "\n".join(
-                f"• {p['nombre']} — S/ {p['precio_soles']:.2f} (Stock: {p['stock_disponible']} und.)"
-                for p in productos_match
-            )
-            respuesta_bot = (
-                f"¡Hola! Gracias por escribir a Hurios Rally E.I.R.L. Tenemos disponibilidad inmediata en almacén:\n"
-                f"{lineas_p}\n"
-                f"Puedes pagar por Yape/Plin al 937 395 986 o en nuestra tienda web las 24 horas."
-            )
-        elif pred_clase == "CONSULTA_TECNICA" and productos_match:
-            p0 = productos_match[0]
-            respuesta_bot = (
-                f"¡Hola! Sobre tu consulta técnica: contamos con {p0['nombre']} (S/ {p0['precio_soles']:.2f}, "
-                f"Stock: {p0['stock_disponible']} und.). "
-                + ("Un especialista mecánico validará tu medida específica." if requiere_humano else "Pieza 100% compatible en stock.")
-            )
+        if pred_clase in ("COTIZACION", "CONSULTA_TECNICA"):
+            productos = catalogo.buscar(texto_norm)
+
+        acciones = {
+            "COTIZACION": "Enviar precio y stock del catálogo con las opciones de pago.",
+            "CONSULTA_TECNICA": "Un asesor debe confirmar la compatibilidad antes de vender.",
+            "ESTADO_PEDIDO": "Verificar el pedido y el comprobante de pago antes de informar.",
+            "SPAM": "Archivar como mensaje ajeno al negocio.",
+        }
+        accion_final = acciones[pred_clase]
+        if requiere_humano:
+            accion_final = f"Atención asistida: {accion_final}"
+        lineas = "\n".join(f"• {p['nombre']} — S/ {p['precio_soles']:.2f} (Stock: {p['stock_disponible']} und.)"
+                           for p in productos)
+        if modo_operacion == "DEGRADACION_CONTROLADA_FALLBACK":
+            respuesta_bot = ("¡Hola! Recibimos tu consulta en Hurios Rally. Un asesor (+51 937 395 986) "
+                             "te confirmará la información en breve.")
+        elif pred_clase == "SPAM":
+            respuesta_bot = ("Recibimos tu mensaje. Un asesor lo revisará." if requiere_humano
+                             else "Mensaje archivado como publicidad no deseada.")
         elif pred_clase == "ESTADO_PEDIDO":
-            respuesta_bot = (
-                "¡Hola! Recibimos tu consulta de estado de pedido/pago Yape. Tu solicitud ha sido priorizada en almacén para validación de comprobante y despacho."
-            )
+            respuesta_bot = ("¡Hola! Para revisar tu pedido o pago, indícanos tu número de pedido. "
+                             "Un asesor verificará el comprobante.")
+        elif productos:
+            cierre = ("Puedes comprarlo y pagarlo en nuestra tienda web."
+                      if pred_clase == "COTIZACION"
+                      else "Un asesor confirmará si es compatible con tu vehículo: indícanos modelo y año.")
+            respuesta_bot = f"¡Hola! Esto encontramos en nuestro catálogo:\n{lineas}\n{cierre}"
         else:
-            respuesta_bot = "Mensaje archivado automáticamente en filtro de publicidad no deseada."
+            respuesta_bot = "¡Hola! ¿Qué repuesto necesitas y para qué modelo y año de vehículo?"
+        explicacion_negocio = f"Intención {pred_clase} con {confianza * 100:.1f}% de confianza."
+        if productos:
+            explicacion_negocio += f" Producto principal del catálogo: S/ {productos[0]['precio_soles']:.2f}."
 
     respuesta_obj = PrediccionIntencionResponse(
-        id_conversacion=id_conv,
+        id_conversacion=str(uuid.uuid4()),
         timestamp_primer_mensaje=fecha_str,
         texto_cliente=texto_limpio_input,
         texto_normalizado=texto_norm,
@@ -480,11 +444,11 @@ def predecir_intencion(req: ConsultaClienteRequest):
         accion_negocio_sugerida=accion_final,
         explicacion_negocio=explicacion_negocio,
         respuesta_automatica_bot=respuesta_bot,
-        monto_potencial_soles=monto_potencial,
-        productos_sugeridos_supabase=productos_match,
-        modelo_utilizado=metricas_ml.get("modelo_ganador", "SVM Lineal"),
+        monto_potencial_soles=productos[0]["precio_soles"] if productos else 0.0,
+        productos_sugeridos_supabase=productos,
+        modelo_utilizado=modelo_utilizado,
         version_modelo=version_actual,
-        hash_modelo=hash_actual,
+        hash_modelo=metricas_ml.get("hash_artefacto_joblib", ""),
         umbral_aplicado=umbral,
         modo_operacion=modo_operacion,
     )

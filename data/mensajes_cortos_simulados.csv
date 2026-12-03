@@ -1,0 +1,546 @@
+texto_cliente,intencion_predicha,origen,familia
+tienen rodaje,COTIZACION,simulado,corto-COTIZACION-0
+hola tienen zapata amigo,COTIZACION,simulado,corto-COTIZACION-0
+disculpe tienen cadena porfa,COTIZACION,simulado,corto-COTIZACION-0
+tienen claxon urgente,COTIZACION,simulado,corto-COTIZACION-0
+tienen faro?,COTIZACION,simulado,corto-COTIZACION-0
+hola tienen zapata,COTIZACION,simulado,corto-COTIZACION-0
+buenas noches tienen faro urgente,COTIZACION,simulado,corto-COTIZACION-0
+hola tienen retén urgente,COTIZACION,simulado,corto-COTIZACION-0
+maestro tienen zapata urgente,COTIZACION,simulado,corto-COTIZACION-0
+buenas noches tienen pastillas?,COTIZACION,simulado,corto-COTIZACION-0
+hola tienes retén para moto lineal,COTIZACION,simulado,corto-COTIZACION-1
+buenas tienes pastillas para moto lineal?,COTIZACION,simulado,corto-COTIZACION-1
+hola tienes regulador para moto lineal porfa,COTIZACION,simulado,corto-COTIZACION-1
+tienes bujía para moto lineal amigo,COTIZACION,simulado,corto-COTIZACION-1
+tienes filtro de aire para moto lineal?,COTIZACION,simulado,corto-COTIZACION-1
+buenas noches tienes pastillas para moto lineal amigo,COTIZACION,simulado,corto-COTIZACION-1
+disculpe tienes culata para moto lineal,COTIZACION,simulado,corto-COTIZACION-1
+tienes cable de acelerador para moto lineal urgente,COTIZACION,simulado,corto-COTIZACION-1
+buenas noches tienes batería para moto lineal,COTIZACION,simulado,corto-COTIZACION-1
+buenas tienes claxon para moto lineal urgente,COTIZACION,simulado,corto-COTIZACION-1
+disculpe cuánto el bujía porfa,COTIZACION,simulado,corto-COTIZACION-2
+disculpe cuánto el zapata,COTIZACION,simulado,corto-COTIZACION-2
+cuánto el zapata amigo,COTIZACION,simulado,corto-COTIZACION-2
+maestro cuánto el pastillas,COTIZACION,simulado,corto-COTIZACION-2
+disculpe cuánto el filtro de aire?,COTIZACION,simulado,corto-COTIZACION-2
+buenas cuánto el filtro de aire porfa,COTIZACION,simulado,corto-COTIZACION-2
+disculpe cuánto el pastillas porfa,COTIZACION,simulado,corto-COTIZACION-2
+buenas noches cuánto el asiento,COTIZACION,simulado,corto-COTIZACION-2
+buenas noches cuánto el rodaje porfa,COTIZACION,simulado,corto-COTIZACION-2
+hola cuánto el culata porfa,COTIZACION,simulado,corto-COTIZACION-2
+buenas precio del asiento?,COTIZACION,simulado,corto-COTIZACION-3
+hola precio del tubo de escape urgente,COTIZACION,simulado,corto-COTIZACION-3
+precio del zapata amigo,COTIZACION,simulado,corto-COTIZACION-3
+buenas precio del cable de acelerador,COTIZACION,simulado,corto-COTIZACION-3
+precio del aceite amigo,COTIZACION,simulado,corto-COTIZACION-3
+disculpe precio del carburador urgente,COTIZACION,simulado,corto-COTIZACION-3
+disculpe precio del pistón porfa,COTIZACION,simulado,corto-COTIZACION-3
+disculpe precio del culata?,COTIZACION,simulado,corto-COTIZACION-3
+buenas precio del llanta porfa,COTIZACION,simulado,corto-COTIZACION-3
+disculpe precio del estator porfa,COTIZACION,simulado,corto-COTIZACION-3
+buenas a cómo está el rodaje urgente,COTIZACION,simulado,corto-COTIZACION-4
+maestro a cómo está el claxon urgente,COTIZACION,simulado,corto-COTIZACION-4
+buenas a cómo está el zapata?,COTIZACION,simulado,corto-COTIZACION-4
+buenas noches a cómo está el pistón porfa,COTIZACION,simulado,corto-COTIZACION-4
+a cómo está el cadena,COTIZACION,simulado,corto-COTIZACION-4
+disculpe a cómo está el cámara porfa,COTIZACION,simulado,corto-COTIZACION-4
+buenas noches a cómo está el bujía?,COTIZACION,simulado,corto-COTIZACION-4
+maestro a cómo está el parabrisas?,COTIZACION,simulado,corto-COTIZACION-4
+buenas noches a cómo está el pastillas?,COTIZACION,simulado,corto-COTIZACION-4
+a cómo está el tubo de escape urgente,COTIZACION,simulado,corto-COTIZACION-4
+disculpe busco estator,COTIZACION,simulado,corto-COTIZACION-5
+disculpe busco carburador amigo,COTIZACION,simulado,corto-COTIZACION-5
+buenas busco amortiguador,COTIZACION,simulado,corto-COTIZACION-5
+maestro busco faro porfa,COTIZACION,simulado,corto-COTIZACION-5
+buenas noches busco regulador amigo,COTIZACION,simulado,corto-COTIZACION-5
+buenas noches busco cadena porfa,COTIZACION,simulado,corto-COTIZACION-5
+disculpe busco embrague amigo,COTIZACION,simulado,corto-COTIZACION-5
+hola busco llanta urgente,COTIZACION,simulado,corto-COTIZACION-5
+hola busco estator amigo,COTIZACION,simulado,corto-COTIZACION-5
+busco parabrisas urgente,COTIZACION,simulado,corto-COTIZACION-5
+maestro necesito faro amigo,COTIZACION,simulado,corto-COTIZACION-6
+buenas necesito batería,COTIZACION,simulado,corto-COTIZACION-6
+necesito zapata porfa,COTIZACION,simulado,corto-COTIZACION-6
+necesito bujía urgente,COTIZACION,simulado,corto-COTIZACION-6
+necesito regulador?,COTIZACION,simulado,corto-COTIZACION-6
+hola necesito llanta urgente,COTIZACION,simulado,corto-COTIZACION-6
+buenas noches necesito cámara?,COTIZACION,simulado,corto-COTIZACION-6
+buenas noches necesito parabrisas amigo,COTIZACION,simulado,corto-COTIZACION-6
+hola necesito estator?,COTIZACION,simulado,corto-COTIZACION-6
+disculpe necesito batería porfa,COTIZACION,simulado,corto-COTIZACION-6
+disculpe venden asiento?,COTIZACION,simulado,corto-COTIZACION-7
+maestro venden embrague amigo,COTIZACION,simulado,corto-COTIZACION-7
+venden zapata?,COTIZACION,simulado,corto-COTIZACION-7
+venden carburador porfa,COTIZACION,simulado,corto-COTIZACION-7
+buenas noches venden estator,COTIZACION,simulado,corto-COTIZACION-7
+buenas noches venden zapata porfa,COTIZACION,simulado,corto-COTIZACION-7
+venden retén,COTIZACION,simulado,corto-COTIZACION-7
+hola venden bujía,COTIZACION,simulado,corto-COTIZACION-7
+buenas venden bujía,COTIZACION,simulado,corto-COTIZACION-7
+hola venden pastillas urgente,COTIZACION,simulado,corto-COTIZACION-7
+hola hay stock de estator?,COTIZACION,simulado,corto-COTIZACION-8
+disculpe hay stock de claxon porfa,COTIZACION,simulado,corto-COTIZACION-8
+maestro hay stock de zapata urgente,COTIZACION,simulado,corto-COTIZACION-8
+maestro hay stock de aceite?,COTIZACION,simulado,corto-COTIZACION-8
+hay stock de tubo de escape,COTIZACION,simulado,corto-COTIZACION-8
+buenas hay stock de amortiguador?,COTIZACION,simulado,corto-COTIZACION-8
+maestro hay stock de rodaje?,COTIZACION,simulado,corto-COTIZACION-8
+disculpe hay stock de asiento,COTIZACION,simulado,corto-COTIZACION-8
+hay stock de cable de acelerador,COTIZACION,simulado,corto-COTIZACION-8
+hay stock de zapata amigo,COTIZACION,simulado,corto-COTIZACION-8
+hola me cotizas estator porfa,COTIZACION,simulado,corto-COTIZACION-9
+hola me cotizas amortiguador?,COTIZACION,simulado,corto-COTIZACION-9
+buenas me cotizas culata porfa,COTIZACION,simulado,corto-COTIZACION-9
+me cotizas culata porfa,COTIZACION,simulado,corto-COTIZACION-9
+me cotizas espejo urgente,COTIZACION,simulado,corto-COTIZACION-9
+me cotizas bujía urgente,COTIZACION,simulado,corto-COTIZACION-9
+hola me cotizas amortiguador porfa,COTIZACION,simulado,corto-COTIZACION-9
+maestro me cotizas aceite?,COTIZACION,simulado,corto-COTIZACION-9
+me cotizas cámara?,COTIZACION,simulado,corto-COTIZACION-9
+me cotizas cable de acelerador?,COTIZACION,simulado,corto-COTIZACION-9
+maestro quiero comprar batería amigo,COTIZACION,simulado,corto-COTIZACION-10
+disculpe quiero comprar rodaje?,COTIZACION,simulado,corto-COTIZACION-10
+disculpe quiero comprar retén urgente,COTIZACION,simulado,corto-COTIZACION-10
+hola quiero comprar aceite?,COTIZACION,simulado,corto-COTIZACION-10
+hola quiero comprar espejo amigo,COTIZACION,simulado,corto-COTIZACION-10
+disculpe quiero comprar estator urgente,COTIZACION,simulado,corto-COTIZACION-10
+disculpe quiero comprar carburador,COTIZACION,simulado,corto-COTIZACION-10
+quiero comprar claxon,COTIZACION,simulado,corto-COTIZACION-10
+buenas noches quiero comprar embrague?,COTIZACION,simulado,corto-COTIZACION-10
+quiero comprar embrague porfa,COTIZACION,simulado,corto-COTIZACION-10
+hola bujía para torito cuánto,COTIZACION,simulado,corto-COTIZACION-11
+tubo de escape para torito cuánto urgente,COTIZACION,simulado,corto-COTIZACION-11
+maestro cadena para torito cuánto porfa,COTIZACION,simulado,corto-COTIZACION-11
+hola claxon para torito cuánto urgente,COTIZACION,simulado,corto-COTIZACION-11
+parabrisas para torito cuánto urgente,COTIZACION,simulado,corto-COTIZACION-11
+maestro tubo de escape para torito cuánto,COTIZACION,simulado,corto-COTIZACION-11
+buenas noches embrague para torito cuánto urgente,COTIZACION,simulado,corto-COTIZACION-11
+buenas aceite para torito cuánto amigo,COTIZACION,simulado,corto-COTIZACION-11
+hola pastillas para torito cuánto amigo,COTIZACION,simulado,corto-COTIZACION-11
+hola tubo de escape para torito cuánto?,COTIZACION,simulado,corto-COTIZACION-11
+maestro cuánto vale carburador amigo,COTIZACION,simulado,corto-COTIZACION-12
+cuánto vale culata,COTIZACION,simulado,corto-COTIZACION-12
+buenas noches cuánto vale cadena urgente,COTIZACION,simulado,corto-COTIZACION-12
+buenas noches cuánto vale aceite,COTIZACION,simulado,corto-COTIZACION-12
+buenas cuánto vale llanta urgente,COTIZACION,simulado,corto-COTIZACION-12
+cuánto vale zapata amigo,COTIZACION,simulado,corto-COTIZACION-12
+buenas cuánto vale cámara amigo,COTIZACION,simulado,corto-COTIZACION-12
+buenas noches cuánto vale retén?,COTIZACION,simulado,corto-COTIZACION-12
+buenas noches cuánto vale asiento amigo,COTIZACION,simulado,corto-COTIZACION-12
+cuánto vale tubo de escape urgente,COTIZACION,simulado,corto-COTIZACION-12
+buenas quisiera un tubo de escape para mi moto urgente,COTIZACION,simulado,corto-COTIZACION-13
+hola quisiera un pastillas para mi moto,COTIZACION,simulado,corto-COTIZACION-13
+quisiera un rodaje para mi moto,COTIZACION,simulado,corto-COTIZACION-13
+hola quisiera un pastillas para mi moto urgente,COTIZACION,simulado,corto-COTIZACION-13
+buenas noches quisiera un aceite para mi moto amigo,COTIZACION,simulado,corto-COTIZACION-13
+hola quisiera un tubo de escape para mi moto amigo,COTIZACION,simulado,corto-COTIZACION-13
+buenas noches quisiera un pistón para mi moto amigo,COTIZACION,simulado,corto-COTIZACION-13
+quisiera un bujía para mi moto amigo,COTIZACION,simulado,corto-COTIZACION-13
+buenas quisiera un espejo para mi moto?,COTIZACION,simulado,corto-COTIZACION-13
+buenas quisiera un regulador para mi moto,COTIZACION,simulado,corto-COTIZACION-13
+disculpe me das precio de pastillas porfa porfa,COTIZACION,simulado,corto-COTIZACION-14
+disculpe me das precio de culata porfa porfa,COTIZACION,simulado,corto-COTIZACION-14
+disculpe me das precio de amortiguador porfa urgente,COTIZACION,simulado,corto-COTIZACION-14
+me das precio de cadena porfa urgente,COTIZACION,simulado,corto-COTIZACION-14
+disculpe me das precio de llanta porfa,COTIZACION,simulado,corto-COTIZACION-14
+me das precio de filtro de aire porfa urgente,COTIZACION,simulado,corto-COTIZACION-14
+buenas noches me das precio de llanta porfa urgente,COTIZACION,simulado,corto-COTIZACION-14
+hola me das precio de espejo porfa?,COTIZACION,simulado,corto-COTIZACION-14
+buenas me das precio de espejo porfa amigo,COTIZACION,simulado,corto-COTIZACION-14
+hola me das precio de tubo de escape porfa amigo,COTIZACION,simulado,corto-COTIZACION-14
+disculpe tendrán cadena disponible porfa,COTIZACION,simulado,corto-COTIZACION-15
+buenas noches tendrán amortiguador disponible amigo,COTIZACION,simulado,corto-COTIZACION-15
+disculpe tendrán llanta disponible urgente,COTIZACION,simulado,corto-COTIZACION-15
+hola tendrán cámara disponible porfa,COTIZACION,simulado,corto-COTIZACION-15
+tendrán cámara disponible?,COTIZACION,simulado,corto-COTIZACION-15
+maestro tendrán tubo de escape disponible amigo,COTIZACION,simulado,corto-COTIZACION-15
+buenas tendrán cámara disponible porfa,COTIZACION,simulado,corto-COTIZACION-15
+maestro tendrán espejo disponible,COTIZACION,simulado,corto-COTIZACION-15
+hola tendrán aceite disponible?,COTIZACION,simulado,corto-COTIZACION-15
+buenas tendrán batería disponible?,COTIZACION,simulado,corto-COTIZACION-15
+hola mi moto no prende porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+maestro mi moto no prende porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+mi moto no prende amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+buenas mi moto no prende amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+maestro mi moto no prende urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+buenas mi moto no prende urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+buenas mi moto no prende,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+buenas noches mi moto no prende,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+disculpe mi moto no prende amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-0
+buenas noches el embrague le queda a mi moto?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+maestro el claxon le queda a mi moto,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+buenas el espejo le queda a mi moto porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+el embrague le queda a mi moto?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+disculpe el rodaje le queda a mi moto urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+buenas el amortiguador le queda a mi moto porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+disculpe el carburador le queda a mi moto,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+buenas el tubo de escape le queda a mi moto urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+disculpe el batería le queda a mi moto,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-1
+buenas qué cable de acelerador me recomiendas?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+buenas noches qué llanta me recomiendas amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+maestro qué tubo de escape me recomiendas porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+disculpe qué rodaje me recomiendas?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+buenas noches qué claxon me recomiendas porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+maestro qué estator me recomiendas amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+buenas qué batería me recomiendas,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+maestro qué claxon me recomiendas porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+disculpe qué carburador me recomiendas urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+maestro qué culata me recomiendas?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-2
+buenas noches suena raro el pistón porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+disculpe suena raro el bujía porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+buenas noches suena raro el tubo de escape amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+buenas suena raro el bujía urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+disculpe suena raro el batería porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+hola suena raro el llanta porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+suena raro el zapata,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+buenas noches suena raro el regulador?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+maestro suena raro el amortiguador,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+hola suena raro el retén urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-3
+maestro mi cable de acelerador está fallando?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+hola mi asiento está fallando porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+mi regulador está fallando,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+hola mi cámara está fallando?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+maestro mi espejo está fallando urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+hola mi cadena está fallando urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+hola mi culata está fallando?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+buenas noches mi parabrisas está fallando urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+maestro mi parabrisas está fallando amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+maestro mi estator está fallando urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-4
+hola cómo sé si el rodaje está malo?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+maestro cómo sé si el pastillas está malo?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+disculpe cómo sé si el pastillas está malo porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+maestro cómo sé si el asiento está malo urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+buenas cómo sé si el culata está malo porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+disculpe cómo sé si el batería está malo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+buenas cómo sé si el carburador está malo porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+buenas noches cómo sé si el bujía está malo amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+hola cómo sé si el zapata está malo porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+disculpe cómo sé si el llanta está malo?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-5
+ese amortiguador sirve para tvs porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+buenas ese estator sirve para tvs?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+maestro ese espejo sirve para tvs?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+maestro ese cable de acelerador sirve para tvs porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+disculpe ese faro sirve para tvs urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+maestro ese pistón sirve para tvs urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+buenas ese batería sirve para tvs,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+maestro ese estator sirve para tvs?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+buenas noches ese zapata sirve para tvs urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+hola ese pastillas sirve para tvs?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-6
+maestro mi torito se apaga solo?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+buenas mi torito se apaga solo?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+disculpe mi torito se apaga solo?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+hola mi torito se apaga solo?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+mi torito se apaga solo urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+buenas noches mi torito se apaga solo urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+mi torito se apaga solo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+mi torito se apaga solo porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-7
+buenas bota aceite por el carburador?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+buenas bota aceite por el regulador?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+buenas bota aceite por el bujía?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+bota aceite por el rodaje?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+bota aceite por el filtro de aire urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+disculpe bota aceite por el bujía porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+bota aceite por el zapata,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+bota aceite por el parabrisas porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+hola bota aceite por el llanta porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+disculpe bota aceite por el cadena?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-8
+hola el culata es compatible urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+buenas el cámara es compatible amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+buenas noches el rodaje es compatible urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+hola el batería es compatible,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+buenas noches el faro es compatible,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+buenas noches el tubo de escape es compatible amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+maestro el retén es compatible?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+el claxon es compatible porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+el retén es compatible porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+disculpe el parabrisas es compatible amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-9
+buenas noches qué medida de espejo lleva,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+buenas noches qué medida de amortiguador lleva amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+qué medida de embrague lleva amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+qué medida de amortiguador lleva amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+qué medida de amortiguador lleva?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+disculpe qué medida de culata lleva amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+maestro qué medida de cámara lleva porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+disculpe qué medida de pastillas lleva urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+buenas noches qué medida de regulador lleva urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+maestro qué medida de amortiguador lleva?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-10
+buenas cada cuánto cambio el carburador urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+cada cuánto cambio el pastillas porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+hola cada cuánto cambio el regulador?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+buenas noches cada cuánto cambio el parabrisas?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+buenas cada cuánto cambio el faro?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+buenas cada cuánto cambio el cámara?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+hola cada cuánto cambio el filtro de aire?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+buenas cada cuánto cambio el pastillas amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+disculpe cada cuánto cambio el pastillas urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+cada cuánto cambio el embrague urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-11
+se recalienta el motor porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+maestro se recalienta el motor?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+disculpe se recalienta el motor porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+buenas se recalienta el motor,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+disculpe se recalienta el motor?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+disculpe se recalienta el motor amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+maestro se recalienta el motor amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+buenas se recalienta el motor urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-12
+buenas no arranca en frío?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-13
+hola no arranca en frío amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-13
+buenas no arranca en frío porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-13
+disculpe no arranca en frío urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-13
+hola no arranca en frío porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-13
+buenas noches no arranca en frío urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-13
+no arranca en frío amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-13
+hola el pastillas vibra mucho urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+el estator vibra mucho,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+disculpe el llanta vibra mucho amigo,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+el faro vibra mucho?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+buenas el pistón vibra mucho urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+maestro el carburador vibra mucho?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+el pastillas vibra mucho porfa,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+el bujía vibra mucho?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+maestro el bujía vibra mucho?,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+disculpe el tubo de escape vibra mucho urgente,CONSULTA_TECNICA,simulado,corto-CONSULTA_TECNICA-14
+hola no me llegó mi pedido,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+buenas no me llegó mi pedido urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+no me llegó mi pedido porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+buenas noches no me llegó mi pedido?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+hola no me llegó mi pedido urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+maestro no me llegó mi pedido urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+buenas no me llegó mi pedido?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+no me llegó mi pedido urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-0
+buenas ya llegó mi pedido porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+hola ya llegó mi pedido,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+buenas noches ya llegó mi pedido porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+ya llegó mi pedido porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+disculpe ya llegó mi pedido?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+buenas ya llegó mi pedido?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+disculpe ya llegó mi pedido amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+disculpe ya llegó mi pedido,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-1
+maestro cuándo llega mi cadena porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+hola cuándo llega mi asiento urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+buenas cuándo llega mi llanta porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+cuándo llega mi cámara,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+buenas noches cuándo llega mi rodaje amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+buenas cuándo llega mi culata urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+maestro cuándo llega mi retén,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+disculpe cuándo llega mi cable de acelerador amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+buenas noches cuándo llega mi estator amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+maestro cuándo llega mi bujía?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-2
+ya pagué urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+buenas noches ya pagué amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+ya pagué,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+buenas noches ya pagué urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+maestro ya pagué porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+buenas ya pagué?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+maestro ya pagué urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+ya pagué?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+maestro ya pagué amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-3
+disculpe te mandé el voucher amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+buenas te mandé el voucher porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+buenas te mandé el voucher?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+buenas noches te mandé el voucher?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+te mandé el voucher?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+buenas te mandé el voucher amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+maestro te mandé el voucher urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+hola te mandé el voucher,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+buenas noches te mandé el voucher amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-4
+disculpe dónde está mi pedido?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-5
+hola dónde está mi pedido,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-5
+hola dónde está mi pedido urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-5
+dónde está mi pedido,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-5
+buenas dónde está mi pedido porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-5
+buenas noches dónde está mi pedido,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-5
+dónde está mi pedido?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-5
+maestro mi compra sigue pendiente porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+buenas noches mi compra sigue pendiente amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+maestro mi compra sigue pendiente amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+hola mi compra sigue pendiente?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+hola mi compra sigue pendiente urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+buenas noches mi compra sigue pendiente porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+mi compra sigue pendiente porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+buenas mi compra sigue pendiente?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+mi compra sigue pendiente amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-6
+hola ya está listo para recoger?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+maestro ya está listo para recoger urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+buenas noches ya está listo para recoger amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+hola ya está listo para recoger amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+buenas noches ya está listo para recoger porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+maestro ya está listo para recoger porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+disculpe ya está listo para recoger amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+maestro ya está listo para recoger?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-7
+buenas noches pagué por yape el claxon porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+pagué por yape el culata amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+buenas noches pagué por yape el culata,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+disculpe pagué por yape el llanta,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+disculpe pagué por yape el llanta?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+maestro pagué por yape el pastillas,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+buenas noches pagué por yape el retén amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+disculpe pagué por yape el bujía?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+disculpe pagué por yape el estator amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+buenas pagué por yape el asiento?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-8
+buenas noches no me mandaron la boleta?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-9
+no me mandaron la boleta urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-9
+hola no me mandaron la boleta amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-9
+maestro no me mandaron la boleta,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-9
+no me mandaron la boleta amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-9
+buenas no me mandaron la boleta amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-9
+hola no me mandaron la boleta porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-9
+hola cuándo sale el envío porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+buenas noches cuándo sale el envío,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+disculpe cuándo sale el envío urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+buenas noches cuándo sale el envío?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+maestro cuándo sale el envío porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+maestro cuándo sale el envío amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+maestro cuándo sale el envío,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+hola cuándo sale el envío urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+buenas cuándo sale el envío?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+disculpe cuándo sale el envío amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-10
+maestro confirma mi pago amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+maestro confirma mi pago porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+hola confirma mi pago,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+buenas confirma mi pago urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+disculpe confirma mi pago amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+disculpe confirma mi pago,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+confirma mi pago amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+buenas noches confirma mi pago,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+buenas confirma mi pago?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+buenas noches confirma mi pago porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-11
+disculpe quiero saber de mi orden porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-12
+buenas quiero saber de mi orden urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-12
+buenas quiero saber de mi orden,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-12
+buenas noches quiero saber de mi orden,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-12
+quiero saber de mi orden porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-12
+disculpe quiero saber de mi orden amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-12
+hola quiero saber de mi orden porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-12
+maestro hice el depósito amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+hice el depósito amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+hola hice el depósito,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+disculpe hice el depósito porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+buenas noches hice el depósito?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+maestro hice el depósito,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+buenas noches hice el depósito amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+buenas hice el depósito?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-13
+maestro todavía no recibo mi faro porfa,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+buenas noches todavía no recibo mi carburador urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+hola todavía no recibo mi asiento urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+disculpe todavía no recibo mi culata,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+disculpe todavía no recibo mi amortiguador amigo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+hola todavía no recibo mi espejo,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+buenas todavía no recibo mi pistón,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+todavía no recibo mi zapata,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+hola todavía no recibo mi cable de acelerador urgente,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+buenas todavía no recibo mi tubo de escape?,ESTADO_PEDIDO,simulado,corto-ESTADO_PEDIDO-14
+disculpe ganaste un premio haz clic aquí hoy,SPAM,simulado,corto-SPAM-0
+buenas noches ganaste un premio haz clic aquí ya,SPAM,simulado,corto-SPAM-0
+hola ganaste un premio haz clic aquí hoy,SPAM,simulado,corto-SPAM-0
+ganaste un premio haz clic aquí hoy,SPAM,simulado,corto-SPAM-0
+maestro ganaste un premio haz clic aquí hoy,SPAM,simulado,corto-SPAM-0
+disculpe ganaste un premio haz clic aquí,SPAM,simulado,corto-SPAM-0
+maestro ganaste un premio haz clic aquí,SPAM,simulado,corto-SPAM-0
+buenas ganaste un premio haz clic aquí,SPAM,simulado,corto-SPAM-0
+buenas ganaste un premio haz clic aquí hoy,SPAM,simulado,corto-SPAM-0
+buenas préstamo aprobado sin requisitos ya,SPAM,simulado,corto-SPAM-1
+maestro préstamo aprobado sin requisitos,SPAM,simulado,corto-SPAM-1
+hola préstamo aprobado sin requisitos hoy,SPAM,simulado,corto-SPAM-1
+buenas noches préstamo aprobado sin requisitos hoy,SPAM,simulado,corto-SPAM-1
+buenas préstamo aprobado sin requisitos,SPAM,simulado,corto-SPAM-1
+buenas noches préstamo aprobado sin requisitos,SPAM,simulado,corto-SPAM-1
+hola préstamo aprobado sin requisitos ya,SPAM,simulado,corto-SPAM-1
+buenas noches gana dinero desde casa,SPAM,simulado,corto-SPAM-2
+gana dinero desde casa,SPAM,simulado,corto-SPAM-2
+hola gana dinero desde casa,SPAM,simulado,corto-SPAM-2
+hola gana dinero desde casa ya,SPAM,simulado,corto-SPAM-2
+gana dinero desde casa ya,SPAM,simulado,corto-SPAM-2
+maestro gana dinero desde casa hoy,SPAM,simulado,corto-SPAM-2
+disculpe gana dinero desde casa,SPAM,simulado,corto-SPAM-2
+maestro gana dinero desde casa ya,SPAM,simulado,corto-SPAM-2
+buenas noches gana dinero desde casa ya,SPAM,simulado,corto-SPAM-2
+maestro vendo mi mototaxi usada,SPAM,simulado,corto-SPAM-3
+buenas noches vendo mi mototaxi usada,SPAM,simulado,corto-SPAM-3
+disculpe vendo mi mototaxi usada hoy,SPAM,simulado,corto-SPAM-3
+maestro vendo mi mototaxi usada ya,SPAM,simulado,corto-SPAM-3
+vendo mi mototaxi usada,SPAM,simulado,corto-SPAM-3
+vendo mi mototaxi usada ya,SPAM,simulado,corto-SPAM-3
+buenas noches vendo mi mototaxi usada ya,SPAM,simulado,corto-SPAM-3
+hola vendo mi mototaxi usada,SPAM,simulado,corto-SPAM-3
+disculpe oferta de internet para tu hogar hoy,SPAM,simulado,corto-SPAM-4
+buenas noches oferta de internet para tu hogar ya,SPAM,simulado,corto-SPAM-4
+maestro oferta de internet para tu hogar ya,SPAM,simulado,corto-SPAM-4
+maestro oferta de internet para tu hogar hoy,SPAM,simulado,corto-SPAM-4
+oferta de internet para tu hogar hoy,SPAM,simulado,corto-SPAM-4
+buenas noches oferta de internet para tu hogar hoy,SPAM,simulado,corto-SPAM-4
+maestro oferta de internet para tu hogar,SPAM,simulado,corto-SPAM-4
+sigue nuestra página y gana hoy,SPAM,simulado,corto-SPAM-5
+buenas sigue nuestra página y gana ya,SPAM,simulado,corto-SPAM-5
+maestro sigue nuestra página y gana hoy,SPAM,simulado,corto-SPAM-5
+sigue nuestra página y gana,SPAM,simulado,corto-SPAM-5
+sigue nuestra página y gana ya,SPAM,simulado,corto-SPAM-5
+buenas sigue nuestra página y gana hoy,SPAM,simulado,corto-SPAM-5
+buenas noches sigue nuestra página y gana hoy,SPAM,simulado,corto-SPAM-5
+disculpe te ofrecemos publicidad para tu negocio ya,SPAM,simulado,corto-SPAM-6
+buenas noches te ofrecemos publicidad para tu negocio ya,SPAM,simulado,corto-SPAM-6
+te ofrecemos publicidad para tu negocio ya,SPAM,simulado,corto-SPAM-6
+hola te ofrecemos publicidad para tu negocio hoy,SPAM,simulado,corto-SPAM-6
+maestro te ofrecemos publicidad para tu negocio hoy,SPAM,simulado,corto-SPAM-6
+buenas te ofrecemos publicidad para tu negocio,SPAM,simulado,corto-SPAM-6
+buenas noches alquilo local comercial hoy,SPAM,simulado,corto-SPAM-7
+disculpe alquilo local comercial hoy,SPAM,simulado,corto-SPAM-7
+alquilo local comercial ya,SPAM,simulado,corto-SPAM-7
+disculpe alquilo local comercial ya,SPAM,simulado,corto-SPAM-7
+buenas alquilo local comercial ya,SPAM,simulado,corto-SPAM-7
+hola alquilo local comercial,SPAM,simulado,corto-SPAM-7
+alquilo local comercial hoy,SPAM,simulado,corto-SPAM-7
+buenas noches inversión en criptomonedas con ganancia segura hoy,SPAM,simulado,corto-SPAM-8
+maestro inversión en criptomonedas con ganancia segura ya,SPAM,simulado,corto-SPAM-8
+hola inversión en criptomonedas con ganancia segura ya,SPAM,simulado,corto-SPAM-8
+disculpe inversión en criptomonedas con ganancia segura ya,SPAM,simulado,corto-SPAM-8
+hola inversión en criptomonedas con ganancia segura,SPAM,simulado,corto-SPAM-8
+inversión en criptomonedas con ganancia segura hoy,SPAM,simulado,corto-SPAM-8
+buenas inversión en criptomonedas con ganancia segura,SPAM,simulado,corto-SPAM-8
+maestro inversión en criptomonedas con ganancia segura hoy,SPAM,simulado,corto-SPAM-8
+hola compartan esta cadena ya,SPAM,simulado,corto-SPAM-9
+compartan esta cadena hoy,SPAM,simulado,corto-SPAM-9
+compartan esta cadena ya,SPAM,simulado,corto-SPAM-9
+disculpe compartan esta cadena hoy,SPAM,simulado,corto-SPAM-9
+buenas noches compartan esta cadena ya,SPAM,simulado,corto-SPAM-9
+hola compartan esta cadena,SPAM,simulado,corto-SPAM-9
+buenas compartan esta cadena ya,SPAM,simulado,corto-SPAM-9
+vendemos seguros de vida,SPAM,simulado,corto-SPAM-10
+maestro vendemos seguros de vida hoy,SPAM,simulado,corto-SPAM-10
+maestro vendemos seguros de vida,SPAM,simulado,corto-SPAM-10
+hola vendemos seguros de vida hoy,SPAM,simulado,corto-SPAM-10
+disculpe vendemos seguros de vida hoy,SPAM,simulado,corto-SPAM-10
+vendemos seguros de vida ya,SPAM,simulado,corto-SPAM-10
+disculpe vendemos seguros de vida ya,SPAM,simulado,corto-SPAM-10
+buenas curso gratis inscríbete en el enlace ya,SPAM,simulado,corto-SPAM-11
+curso gratis inscríbete en el enlace ya,SPAM,simulado,corto-SPAM-11
+buenas noches curso gratis inscríbete en el enlace,SPAM,simulado,corto-SPAM-11
+buenas curso gratis inscríbete en el enlace hoy,SPAM,simulado,corto-SPAM-11
+buenas noches curso gratis inscríbete en el enlace ya,SPAM,simulado,corto-SPAM-11
+curso gratis inscríbete en el enlace hoy,SPAM,simulado,corto-SPAM-11
+disculpe curso gratis inscríbete en el enlace ya,SPAM,simulado,corto-SPAM-11
+buenas curso gratis inscríbete en el enlace,SPAM,simulado,corto-SPAM-11
+curso gratis inscríbete en el enlace,SPAM,simulado,corto-SPAM-11
+busco trabajo dejo mi currículum hoy,SPAM,simulado,corto-SPAM-12
+hola busco trabajo dejo mi currículum hoy,SPAM,simulado,corto-SPAM-12
+buenas busco trabajo dejo mi currículum ya,SPAM,simulado,corto-SPAM-12
+hola busco trabajo dejo mi currículum,SPAM,simulado,corto-SPAM-12
+disculpe busco trabajo dejo mi currículum,SPAM,simulado,corto-SPAM-12
+buenas noches busco trabajo dejo mi currículum ya,SPAM,simulado,corto-SPAM-12
+maestro busco trabajo dejo mi currículum hoy,SPAM,simulado,corto-SPAM-12
+disculpe rifa solidaria compra tu boleto hoy,SPAM,simulado,corto-SPAM-13
+buenas rifa solidaria compra tu boleto hoy,SPAM,simulado,corto-SPAM-13
+hola rifa solidaria compra tu boleto ya,SPAM,simulado,corto-SPAM-13
+maestro rifa solidaria compra tu boleto,SPAM,simulado,corto-SPAM-13
+rifa solidaria compra tu boleto hoy,SPAM,simulado,corto-SPAM-13
+maestro rifa solidaria compra tu boleto ya,SPAM,simulado,corto-SPAM-13
+buenas rifa solidaria compra tu boleto,SPAM,simulado,corto-SPAM-13
+disculpe rifa solidaria compra tu boleto,SPAM,simulado,corto-SPAM-13
+buenas noches crédito rápido sin aval escríbenos hoy,SPAM,simulado,corto-SPAM-14
+maestro crédito rápido sin aval escríbenos ya,SPAM,simulado,corto-SPAM-14
+disculpe crédito rápido sin aval escríbenos hoy,SPAM,simulado,corto-SPAM-14
+buenas noches crédito rápido sin aval escríbenos ya,SPAM,simulado,corto-SPAM-14
+buenas crédito rápido sin aval escríbenos,SPAM,simulado,corto-SPAM-14
+maestro crédito rápido sin aval escríbenos,SPAM,simulado,corto-SPAM-14
+disculpe crédito rápido sin aval escríbenos ya,SPAM,simulado,corto-SPAM-14
+hola crédito rápido sin aval escríbenos,SPAM,simulado,corto-SPAM-14

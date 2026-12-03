@@ -5,6 +5,9 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .env
+models/registro_predicciones_proy.json
 whatsapp_bridge/node_modules/
 whatsapp_bridge/auth_info_baileys/
 whatsapp_bridge/whatsapp_messages.json
+whatsapp_bridge/whatsapp_estado.json
+whatsapp_bridge/whatsapp_bot_token
